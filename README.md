@@ -26,14 +26,22 @@
 pip install scikit-learn==1.4.1 pandas==2.2.0 numpy==1.26.4 matplotlib==3.8.2 seaborn==0.13.2 shap==0.45.0 gradio==4.44.0 joblib
 ```
 # 📂 資料取得方式本專案使用
-Kaggle 公開去識別化資料集（授權：CC0 Public Domain，源自美國 CDC BRFSS 2015 調查）：  
+Kaggle 公開去識別化資料集（授權：CC0 Public Domain，源自美國 CDC BRFSS 2015 調查）：
+
 糖尿病健康指標資料集（Diabetes Health Indicators Dataset)  
+
 下載網址：https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset  
+
 使用檔案：diabetes_012_health_indicators_BRFSS2015.csv（原始 253,680 筆，經 BMI 過濾後保留 253,096 筆）  
+
 心臟病健康指標資料集（Heart Disease Health Indicators Dataset）  
+
 下載網址：https://www.kaggle.com/datasets/alexteboul/heart-disease-health-indicators-dataset  
+
 使用檔案：heart_disease_health_indicators_BRFSS2015.csv（原始 253,680 筆，經 BMI 過濾後保留 253,096 筆）  
+
 資料放置說明：請將上述兩個 .csv 檔案下載後，放置於專案根目錄（或 Google Colab /content/ 目錄）下即可直接執行程式。  
+
 ### 🚀 執行步驟方式一：
 透過 Google Colab 一鍵執行（推薦）開啟本專案之 Colab Notebook：點此開啟 Colab Notebook點選左側工具欄「檔案」圖示，上傳 diabetes_012_health_indicators_BRFSS2015.csv 與 heart_disease_health_indicators_BRFSS2015.csv。點選上方選單「執行階段 (Runtime)」 $\rightarrow$「全部執行 (Run all)」，程式將依序執行：步驟 1：資料載入、BMI 離群值過濾（10–70）、70/15/15 分層抽樣與訓練集 StandardScaler 標準化。步驟 2：三組隨機種子（42, 43, 44）多模型訓練（LR, DT, RF）與驗證集最佳 $F_1$ 閾值搜尋（實驗 E1）。步驟 3：消融實驗驗證 class_weight='balanced' 與動態閾值貢獻（實驗 E2）。步驟 4：繪製多模型 ROC 曲線、混淆矩陣熱力圖與 SHAP 特徵歸因蜂群圖（實驗 E3）。步驟 5：儲存模型權重（chronic_models.pkl）並啟動 Gradio 互動式網頁評估系統（產生公開分享連結）。
 ### 方式二：本地端 Python 執行
