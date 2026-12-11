@@ -25,7 +25,7 @@
 ```bash
 pip install scikit-learn==1.4.1 pandas==2.2.0 numpy==1.26.4 matplotlib==3.8.2 seaborn==0.13.2 shap==0.45.0 gradio==4.44.0 joblib
 ```
-# 📂 資料取得方式本專案使用
+## 📂 資料取得方式本專案使用
 Kaggle 公開去識別化資料集（授權：CC0 Public Domain，源自美國 CDC BRFSS 2015 調查）：
 
 糖尿病健康指標資料集（Diabetes Health Indicators Dataset)
@@ -46,12 +46,30 @@ Kaggle 公開去識別化資料集（授權：CC0 Public Domain，源自美國 C
 透過 Google Colab 一鍵執行（推薦）開啟本專案之 Colab Notebook：點此開啟 Colab Notebook點選左側工具欄「檔案」圖示，上傳 diabetes_012_health_indicators_BRFSS2015.csv 與 heart_disease_health_indicators_BRFSS2015.csv。點選上方選單「執行階段 (Runtime)」 $\rightarrow$「全部執行 (Run all)」，程式將依序執行：步驟 1：資料載入、BMI 離群值過濾（10–70）、70/15/15 分層抽樣與訓練集 StandardScaler 標準化。步驟 2：三組隨機種子（42, 43, 44）多模型訓練（LR, DT, RF）與驗證集最佳 $F_1$ 閾值搜尋（實驗 E1）。步驟 3：消融實驗驗證 class_weight='balanced' 與動態閾值貢獻（實驗 E2）。步驟 4：繪製多模型 ROC 曲線、混淆矩陣熱力圖與 SHAP 特徵歸因蜂群圖（實驗 E3）。步驟 5：儲存模型權重（chronic_models.pkl）並啟動 Gradio 互動式網頁評估系統（產生公開分享連結）。
 ### 方式二：本地端 Python 執行
 ```bash
-1. 下載專案
+#1. 下載專案
 git clone https://github.com/ju-ju-ru/-Early-Risk-Prediction-for-Chronic-Diseases-Using-Machine-Learning-Classifiers-.git
 cd -Early-Risk-Prediction-for-Chronic-Diseases-Using-Machine-Learning-Classifiers-
-```
+
 # 2. 安裝相依套件
 pip install -r requirements.txt
 
 # 3. 確認兩個 BRFSS 2015 CSV 資料集已放入專案根目錄後執行主程式
 python main.py
+```
+## 📊 核心實驗結果摘要（3 組隨機種子平均 ± 標準差）
+糖尿病預測（陽性率 15.76%）：Random Forest 取得最佳綜合表現（F1-score = 0.487 ± 0.006、ROC-AUC = 0.821 ± 0.004、PR-AUC = 0.451 ± 0.010）。
+
+心臟病預測（陽性率 9.42%）：Logistic Regression 整體鑑別力較佳（ROC-AUC = 0.845 ± 0.003），Random Forest 於最佳預警閾值下取得最高陽性召回率（Recall = 0.562）。
+
+關鍵風險因子（SHAP 分析）：自覺整體健康（GenHlth）、高血壓（HighBP）、身體質量指數（BMI）與年齡（Age）。
+
+##👥 團隊成員
+B11356014 吳韋臻
+
+B11356039 蔡乃如
+
+B11356041 黃昱琦
+
+B11356057 紀曼臻
+
+⚠️ 醫療免責聲明：本專案建置之模型與網頁原型系統僅供學術研究、健康管理與篩檢輔助參考，不能取代專業醫師之臨床診斷。
